@@ -19,6 +19,13 @@
 <html>
     <head>
         <link rel="stylesheet" type="text/css" href="../style.css">
+
+    <style>
+        p {
+            font-size: 30px;
+        }
+    </style>
+
     </head>
 
     <body>

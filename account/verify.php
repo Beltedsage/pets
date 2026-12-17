@@ -5,11 +5,17 @@
     }
 
     include 'db.php';
+    include '../partials/menu.php';
+?>
+
+<link rel="stylesheet" href="../style.css">
+
+<?php
 
     $token = $_GET['token'] ?? '';
 
     if (!preg_match('/^[a-f0-9]{32}$/', $token)) {
-        exit('Invalid verification link.<br><a href="login_homepage.php">Return to home</a>');
+        exit('Invalid verification link.<br><a href="login_homepage.php">Return to account</a>');
     }
 
     $stmt = mysqli_prepare($connection, 'SELECT id, is_active FROM users WHERE token = ?');
@@ -19,11 +25,11 @@
     $user = mysqli_fetch_assoc($result);
 
     if (!$user) {
-        exit('Invalid verification link.<br><a href="login_homepage.php">Return to home</a>');
+        exit('Invalid verification link.<br><a href="login_homepage.php">Return to account</a>');
     }
 
     if ((int)$user['is_active'] === 1) {
-        exit('You have already verified this email address.<br><a href="login_homepage.php">Return to home</a>');
+        exit('You have already verified this email address.<br><a href="login_homepage.php">Return to account</a>');
     }
 
     $update = mysqli_prepare($connection, 'UPDATE users SET is_active = 1 WHERE id = ?');
@@ -34,6 +40,6 @@
         $_SESSION['is_active'] = 1;
     }
 
-    echo 'Thanks, your email address is now verified.<br><a href="login_homepage.php">Return to home</a>';
+    echo 'Thanks, your email address is now verified.<br><a href="login_homepage.php">Return to account</a>';
 
 ?>

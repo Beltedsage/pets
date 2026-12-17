@@ -22,7 +22,9 @@
         header("Location: ../login_homepage.php");
         // }
     } else {
-        echo "Could not log in with these credentials";
+        echo "Could not log in with these credentials.";
+        echo "<br>";
+        echo "<a href='../login_homepage.php'>Return to account</a>";
     }
 
 ?>

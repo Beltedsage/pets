@@ -18,30 +18,23 @@
         }
 
         function insert() {
-            $this->token = md5(rand().time());
-            $sql = "
-            INSERT INTO users (
-                    email,
-                    password,
-                    token,
-                    is_active
-                ) VALUES (
-                    '{$this->email}',
-                    '{$this->password_hash}',
-                    '{$this->token}',
-                    '0'
-                )
-            ";
+            $this->token = bin2hex(random_bytes(16));
 
-            // Create mysql query
-            $sqlQuery = $this->connection->query($sql);
+            $stmt = $this->connection->prepare(
+                "INSERT INTO users (email, password, token, is_active) VALUES (?, ?, ?, 0)"
+            );
+            $stmt->bind_param("sss", $this->email, $this->password_hash, $this->token);
 
-            if(!$sqlQuery){
-                // TODO: throw an exception here
-                die("MySQL query failed!" . mysqli_error($this->connection));
+            try {
+                $stmt->execute();
+                return true;
+            } catch (mysqli_sql_exception $e) {
+                if ($e->getCode() === 1062) {   // duplicate entry
+                    return false;
+                }
+                throw $e;                        // anything else is a real error
             }
         }
-
         function authenticate() {
             $sql = "
                 SELECT id, email, password, token, is_active

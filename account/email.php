@@ -31,20 +31,20 @@ try {
     // $mail->SMTPDebug = \PHPMailer\PHPMailer\SMTP::DEBUG_SERVER;
  
     // Recipients (any test address works with Mailpit)
-    $mail->setFrom('noreply@example.test', 'Test Sender');
-    $mail->addAddress('student@example.test', 'Test Recipient');
+    $mail->setFrom('noreply@example.test', 'The Pet Lads');
+    $mail->addAddress($_SESSION['user_email'], 'Valued Customer');
  
     // Content
     $link = 'http://localhost/GitHub/pets/account/verify.php?token='. urlencode(htmlspecialchars($_SESSION['user_token']));
     $mail->isHTML(true);
-    $mail->Subject = 'Mailpit Test Email via PHPMailer';
+    $mail->Subject = 'Please verify your account';
     $mail->Body    = '
-        <p>This is a <strong>test email</strong> sent via PHPMailer to Mailpit.</p>
-        <a href="' . htmlspecialchars($link) . '">Email</a>';
+        <p>Please click the following link to verify your account.</p>
+        <a href="' . htmlspecialchars($link) . '">Click to verify account</a>';
     // $mail->AltBody = 'This is a test email sent via PHPMailer to Mailpit.';
  
     $mail->send();
-    echo 'Test email has been sent to Mailpit.<br>';
+    echo 'Verification email sent! Please check Mailpit.<br>';
 } catch (Exception $e) {
     echo 'Message could not be sent. Mailer Error: {$mail->ErrorInfo}<br><a href="login_homepage.php">Return to home</a>';
 }
