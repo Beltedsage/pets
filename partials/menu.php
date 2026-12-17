@@ -1,4 +1,11 @@
 <?php
+
+    if (session_status() === PHP_SESSION_NONE) {
+       session_start();
+    }
+
+    $logged_in = isset($_SESSION['user_email']);
+
     $path = $_SERVER["PHP_SELF"];
     $current = basename($path);
     
@@ -31,6 +38,14 @@
             <input type="text" name="search" placeholder="Enter a pet's name" value="<?= $user_search_string ?>">
             <input type="submit" value="Search">
     </form>
+
+    <?php if ($logged_in): ?>
+       <a href="/Github/pets/account/login_homepage.php"
+       class="<?= $current == 'login_homepage.php' ? 'active' : '' ?>"><?= htmlspecialchars($_SESSION['user_email']) ?></a>
+    <?php else: ?>
+       <a href="/Github/pets/account/login_homepage.php"
+       class="<?= $current == 'login_homepage.php' ? 'active' : '' ?>">Log in</a>
+    <?php endif; ?>
 </div>
 
 <!-- <br /><b>Warning</b>:  Undefined variable $user_search_string in <b>C:\Users\archi\Documents\GitHub\College-DSD\John-work\pets-database\pets\partials\menu.php</b> on line <b>22</b><br /> -->
